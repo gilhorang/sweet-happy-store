@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#ece4f6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gamja+Flower&family=Jua&family=Single+Day&display=swap" rel="stylesheet">
 <title>수집수집 × 수잇해피 · 매장 둘러보기</title>
 <style>
 :root{--ink:#4a3f66;--soft:#7a6c99;--mint:#b8e3cd;--pink:#f6b7d2;--sky:#a9d4f5;--lav:#cdbcf0;--card:#fffafcee;
@@ -280,6 +280,32 @@ body.navfold #actions{bottom:calc(56px + var(--sb))}
 .shotcard{background:#fff;border-radius:22px;padding:12px;max-width:min(420px,100%);box-shadow:0 20px 50px #0004}.shotcard img{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:12px}
 .srow{display:flex;gap:8px;margin-top:10px}.srow button{flex:1;white-space:nowrap;font-size:15px;border:2px solid #f3d5e2;background:#fff;border-radius:16px;padding:12px;font-weight:800}.srow .go{border:0;background:linear-gradient(135deg,#f7a9cb,#c6b2f2);color:#fff}
 #err{position:fixed;inset:auto 16px 16px;z-index:9;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 8px 20px #0002}
+/* 2026-11-29 방명록 */
+#guestbook{padding:8px}
+.gbcard{width:min(460px,100%);height:min(100%,860px);display:flex;flex-direction:column;gap:6px;background:#fffdfb;border:4px solid #fff;border-radius:24px;padding:10px 10px 8px;box-shadow:0 20px 50px #6a53a050;box-sizing:border-box}
+.gbhead{display:flex;align-items:center;gap:6px}.gbhead b{flex:1;text-align:left;font-size:15px;color:#5b4a78}
+.gbnav{display:flex;align-items:center;gap:4px}.gbnav em{font-style:normal;font-weight:800;font-size:13px;color:#e0457b;min-width:52px;text-align:center}
+.gbnav button,.gbhead .x{border:2px solid #f3d5e2;background:#fff;border-radius:999px;width:32px;height:32px;font-weight:800;color:#8a6aa8}
+.gbpaper{position:relative;flex:1;min-height:0;display:grid;place-items:center;background:#f6eef6;border-radius:14px;overflow:hidden}
+.gbpaper canvas{display:block;border-radius:6px;box-shadow:0 4px 14px #6a53a030;touch-action:none;cursor:crosshair}
+.gbpaper.typing canvas{cursor:text}
+.gbtext{position:absolute;display:flex;flex-direction:column;gap:4px;z-index:2}.gbtrow{display:flex;gap:4px;align-items:flex-start}.gbfonts{display:flex;gap:3px}.gbfonts button{border:2px solid #f1e3ee;background:#fff;border-radius:999px;padding:2px 8px;font-size:15px;color:#6b5a86}.gbfonts button.on{border-color:#f48fb9;color:#e0457b;background:#fff0f6}
+.gbtext textarea{width:150px;font:20px "Jua",cursive;border:2px dashed #f7a9cb;border-radius:10px;background:#fffffff2;padding:4px 6px;resize:none;outline:none}
+.gbtext button{border:0;border-radius:10px;background:#f7a9cb;color:#fff;font-weight:800;padding:8px 10px}
+.gbtools{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.gbtools button{border:2px solid #f1e3ee;background:#fff;border-radius:12px;padding:6px 2px;font-size:12.5px;font-weight:800;color:#6b5a86;white-space:nowrap}
+.gbtools button.on{border-color:#f48fb9;background:#fff0f6;color:#e0457b}
+.gbrow{display:flex;align-items:center;gap:6px}
+.gbsizes{display:flex;gap:3px}.gbsizes button{width:30px;height:30px;border:2px solid #f1e3ee;background:#fff;border-radius:10px;display:grid;place-items:center;padding:0}
+.gbsizes i{display:block;width:var(--d);height:var(--d);border-radius:50%;background:var(--c,#2b2530)}
+.gbsizes button.on{border-color:#f48fb9}
+.gbcolors{flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.gbcolors button{height:22px;border-radius:999px;border:2px solid #fff;background:var(--c);box-shadow:0 0 0 1px #e8dbe6;padding:0}
+.gbcolors button.on{box-shadow:0 0 0 2.5px #e0457b;transform:scale(1.08)}
+.gbfoot{display:flex;gap:6px}.gbfoot button{flex:1;border:2px solid #f1e3ee;background:#fff;border-radius:12px;padding:8px 4px;font-weight:800;font-size:13px;color:#6b5a86}
+.gbfoot button.go{flex:1.3;border:0;color:#fff;background:linear-gradient(135deg,#f7a9cb,#c6b2f2)}
+.gbfoot button:disabled{opacity:.45}
+.gbnote{margin:0;font-size:11px;color:#9a8cb4;text-align:center}
 </style>
 </head>
 <body>
@@ -325,6 +351,7 @@ body.navfold #actions{bottom:calc(56px + var(--sb))}
   <button id="mjp-btn" class="cta" hidden>🎮 사장님과 게임하기</button>
   <button id="cafegame-btn" class="cta" hidden>🎮 카페 알바 게임</button>
   <button id="gacha-btn" class="cta" hidden>🎁 가챠 돌리기</button>
+  <button id="gb-btn" class="cta" hidden>📒 방명록 쓰기</button>
 </div>
 <div id="order-chip" role="status" hidden></div>
 <div id="menu" class="sheet" role="dialog" aria-label="카페 메뉴" hidden></div>
@@ -340,6 +367,7 @@ body.navfold #actions{bottom:calc(56px + var(--sb))}
 <div id="mjp" class="gover" role="dialog" aria-label="묵찌빠" hidden></div>
 <div id="spot" class="gover" role="dialog" aria-label="틀린그림찾기" hidden></div>
 <div id="shot" hidden></div>
+<div id="guestbook" class="gover" role="dialog" aria-label="방명록" hidden></div>
 <div id="gacha" class="gover" role="dialog" aria-label="가챠" hidden></div>
 <div id="toast" role="status"></div>
 <div id="err" hidden></div>
