@@ -246,6 +246,8 @@ body.navfold #actions{bottom:calc(56px + var(--sb))}
 @keyframes gpop{from{transform:scale(.3);opacity:0}}
 .gacha .go:disabled{opacity:.55}
 /* 2026-11-30 회의: 왼쪽 위 장소 이름 없애고 · 시점은 3인칭 하나로 · 채팅 💬 눌러 지나간 대화 보기 */
+/* 2026-11-30 "버튼 너무 커": 행동 버튼을 작게 */
+#actions{gap:6px}#actions .cta{padding:7px 13px;font-size:13px;border-width:2px;box-shadow:0 5px 14px #c77fb040}#actions .cta.sub{padding:6px 11px;font-size:12px}
 .hrow .pill{display:none!important}#view-toggle{display:none!important}
 #dock .ch-toggle{cursor:pointer}#dock .ch-toggle::after{content:"▴";font-size:10px;margin-left:2px;color:var(--soft)}#dock #chat.open .ch-toggle::after{content:"▾"}
 #coin-pill{display:flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#fff6cf,#ffe6f0);color:#b5761a;font-weight:900;font-size:13.5px;white-space:nowrap}#coin-pill b{color:#c25a1c}#coin-pill.bump{animation:cbump .45s}@keyframes cbump{40%{transform:scale(1.18)}}
@@ -328,9 +330,6 @@ body.navfold #actions{bottom:calc(56px + var(--sb))}
   <div class="hrow"><div class="pill"><span class="logo" aria-hidden="true"></span><div><b>수집수집 × 수잇해피</b><div id="where">🚪 입구</div></div></div>
     <button id="burger" aria-label="메뉴 열기" aria-expanded="false"><i></i><i></i><i></i></button></div>
   <div class="spots" id="spots" hidden>
-    <button data-spot="entry">🚪 입구</button>
-    <button data-spot="display">🧸 진열대</button>
-    <button data-spot="cafe">☕ 카페</button>
     <button id="look-toggle">👗 캐릭터 바꾸기</button>
     <button id="name-btn">😊 내 이름 바꾸기</button>
     <button id="info-btn">🏪 매장 정보</button>
