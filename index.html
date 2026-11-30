@@ -230,7 +230,6 @@ body.navfold #actions{bottom:calc(56px + var(--sb))}
 #dock .ch-panel{position:absolute;right:0;bottom:calc(100% + 8px);width:min(320px,100%);transform:translateX(calc(100% + 24px));opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.2,.9,.3,1.1),opacity .25s,visibility 0s .32s}
 #dock #chat.open .ch-panel{transform:none;opacity:1;visibility:visible;transition:transform .32s cubic-bezier(.2,.9,.3,1.1),opacity .25s}
 #dock .ch-log{height:min(220px,calc(var(--vvh,100vh) - 270px));min-height:70px}
-#dock .ch-panel,#dock .ch-badge{display:none!important}
 /* 가챠 */
 .gacha .gstage{height:230px;display:grid;place-items:center;margin:10px 0 14px;background:linear-gradient(135deg,#fff2f7,#eef6ff);border-radius:20px;position:relative;overflow:hidden}
 .gmachine{position:relative;width:130px;height:190px}
@@ -246,7 +245,9 @@ body.navfold #actions{bottom:calc(56px + var(--sb))}
 .gprize{text-align:center;animation:gpop .45s cubic-bezier(.2,1.4,.4,1)}.gprize img{width:120px;height:120px;filter:drop-shadow(0 6px 12px #6a53a040)}.gprize p{margin:6px 0 2px;font-weight:800}.gprize small{color:var(--soft);font-weight:700}
 @keyframes gpop{from{transform:scale(.3);opacity:0}}
 .gacha .go:disabled{opacity:.55}
-#dock .ch-toggle{pointer-events:none}
+/* 2026-11-30 회의: 왼쪽 위 장소 이름 없애고 · 시점은 3인칭 하나로 · 채팅 💬 눌러 지나간 대화 보기 */
+.hrow .pill{display:none!important}#view-toggle{display:none!important}
+#dock .ch-toggle{cursor:pointer}#dock .ch-toggle::after{content:"▴";font-size:10px;margin-left:2px;color:var(--soft)}#dock #chat.open .ch-toggle::after{content:"▾"}
 #coin-pill{display:flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:linear-gradient(135deg,#fff6cf,#ffe6f0);color:#b5761a;font-weight:900;font-size:13.5px;white-space:nowrap}#coin-pill b{color:#c25a1c}#coin-pill.bump{animation:cbump .45s}@keyframes cbump{40%{transform:scale(1.18)}}
 @media (max-width:420px){#where{display:inline-block;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}#coin-pill{padding:4px 7px;font-size:11.5px;gap:1px}#topbar{gap:0}#topbar button{padding:7px 6px}}
 .coin-float{position:fixed;z-index:60;transform:translateX(-50%);font-weight:900;font-size:16px;pointer-events:none;text-shadow:0 1px 0 #fff,0 0 6px #fff;animation:cfloat 1.3s ease-out forwards}.coin-float.up{color:#e08a00}.coin-float.down{color:#e0457b}@keyframes cfloat{from{opacity:0;margin-top:-6px}15%{opacity:1}to{opacity:0;margin-top:34px}}
@@ -307,6 +308,11 @@ body.navfold #actions{bottom:calc(56px + var(--sb))}
 .gbfoot button:disabled{opacity:.45}
 .gbnote{margin:0;font-size:11px;color:#9a8cb4;text-align:center}
 .gbfoot button.gbhide{flex:1.1;background:#fff0f5;border-color:#f7b9cf;color:#c2477a}.gbfoot button.gbhide.on{background:#e0457b;color:#fff}.gbpaper.hiding canvas{cursor:crosshair;outline:3px dashed #f48fb9;outline-offset:-3px}
+.rank{background:#fff;border:2px solid #ffe0ec;border-radius:16px;padding:10px 12px;margin:6px 0;text-align:left}.rk-t{display:block;text-align:center;color:#e0457b;font-size:14px;margin-bottom:4px}.rank ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}.rank li{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 6px;border-radius:9px}.rank li:nth-child(odd){background:#fff7fb}.rank li.me{background:#ffe3ef;font-weight:900}.rank li i{width:26px;text-align:center;font-style:normal;font-weight:900;color:#9a8bb0}.rank li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#4a3f66}.rank li b{color:#c2477a}.rk-none{margin:6px 0;text-align:center;font-size:12.5px;color:#9a8bb0}.rk-note{display:block;text-align:center;font-size:10.5px;color:#b3a6c6;margin-top:4px}.mintro .rkbox{width:min(300px,90%);max-height:42%;overflow:auto}.rkbox{max-height:52vh;overflow:auto}
+.brag{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}.rk-me{margin:0;font-weight:900;font-size:13px;color:#e0457b}.brag-btn{background:linear-gradient(135deg,#7fc8ff,#9a8bff)!important}
+.owcard.wide{width:min(460px,100%);max-height:calc(100% - 20px);overflow:auto}.ad-tabs{display:flex;gap:6px;justify-content:center;margin:4px 0}.ad-tabs button{border:2px solid #efe6ff;background:#fff;border-radius:999px;padding:6px 11px;font:800 12.5px inherit;font-family:inherit;color:var(--line)}.ad-tabs button.on{background:#6a53a0;color:#fff;border-color:#6a53a0}.ad-body{display:flex;flex-direction:column;gap:8px}.ad-wait,.ad-note{margin:4px 0;font-size:12px;color:#8a7ba3;text-align:center}.ad-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.ad-cards div{background:#fff;border:2px solid #f3ebfb;border-radius:14px;padding:8px;text-align:center}.ad-cards small{display:block;font-size:11px;color:#9a8bb0;font-weight:800}.ad-cards b{font-size:22px;color:#4a3f66}.ad-tbl{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border-radius:12px;overflow:hidden}.ad-tbl th{background:#f3ebfb;color:#6a53a0;padding:5px}.ad-tbl td{text-align:center;padding:4px;border-top:1px solid #f3ebfb}.ad-mail{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.ad-mail li{background:#fff;border:2px solid #ffe0ec;border-radius:14px;padding:8px 10px}.ad-mail li div{display:flex;align-items:center;gap:6px;font-size:12.5px}.ad-mail li div small{color:#9a8bb0;margin-left:auto}.ad-mail li button{border:0;background:#fff0f5;border-radius:8px;padding:2px 6px}.ad-mail li p{margin:4px 0 2px;font-size:13.5px;white-space:pre-wrap;word-break:break-all;color:#3d3450}.ad-body>button{border:2px solid #efe6ff;background:#fff;border-radius:14px;padding:10px;font-weight:900;font-family:inherit;color:var(--line)}
+.sicard{height:auto;gap:10px;width:min(360px,100%);padding:14px}.si-list{display:flex;flex-direction:column;gap:8px}.si-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;background:#fff;border:2px solid #f3ebfb;text-decoration:none;color:var(--line);font-family:inherit;text-align:left;box-shadow:0 4px 12px #6a53a014}.si-item em{font-style:normal;font-size:24px}.si-item span{flex:1;display:flex;flex-direction:column}.si-item b{font-size:14.5px}.si-item small{font-size:11.5px;color:#9a8bb0}.si-item i{font-style:normal;color:#e0457b;font-weight:900}.si-item.off{opacity:.6}
+.mbcard{height:auto;gap:10px;width:min(380px,100%);padding:14px;background:linear-gradient(180deg,#fff5f9,#fffdfb)}.mb-sub{margin:0;font-size:13px;color:#6b5a86;text-align:center;line-height:1.5}.mb-kinds{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.mb-kinds button{border:2px solid #ffd3e4;background:#fff;border-radius:999px;padding:7px 11px;font:800 12.5px inherit;font-family:inherit;color:#8a5a78}.mb-kinds button.on{background:linear-gradient(135deg,#ff9cc0,#ff7fab);border-color:#fff;color:#fff;box-shadow:0 4px 12px #ff7fab55}.mb-form{display:flex;flex-direction:column;gap:8px;margin:0}.mb-form textarea,.mb-form input{border:2px dashed #f7bcd3;border-radius:14px;padding:10px 12px;font-size:16px;font-family:inherit;outline:none;background:#fffafc;resize:none;background-image:repeating-linear-gradient(transparent 0 27px,#fde3ee 27px 28px)}.mb-form input{background-image:none}.mb-form textarea:focus,.mb-form input:focus{border-color:#f48fb9;border-style:solid}
 .owcard{height:auto;gap:10px;width:min(360px,100%);padding:14px}.ow-sub{margin:0;font-size:13px;color:#6b5a86;text-align:center}.ow-form{display:flex;flex-direction:column;gap:8px;margin:0}.ow-form input{border:2px solid #f0e3f6;border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit;outline:none}.ow-form input:focus{border-color:#f3a6c6}
 .ow-row{display:flex;gap:6px}.ow-row button{flex:1;border:2px solid #f1e3ee;background:#fff;border-radius:12px;padding:10px 6px;font-weight:800;font-size:13px;color:#6b5a86}.ow-row button.go{border:0;color:#fff;background:linear-gradient(135deg,#f7a9cb,#c6b2f2)}
 .ow-link{border:0;background:none;color:#9a8cb4;font-size:12px;text-decoration:underline;padding:2px}.ow-wait{margin:0;font-size:13px;line-height:1.5;color:#5b4a78;text-align:center}.ow-uid{display:block;user-select:all;-webkit-user-select:all;background:#f6f0fb;border-radius:10px;padding:8px;font-size:12px;word-break:break-all;text-align:center;color:#4a3f66}
@@ -327,16 +333,17 @@ body.navfold #actions{bottom:calc(56px + var(--sb))}
     <button data-spot="cafe">☕ 카페</button>
     <button id="look-toggle">👗 캐릭터 바꾸기</button>
     <button id="name-btn">😊 내 이름 바꾸기</button>
+    <button id="info-btn">🏪 매장 정보</button>
     <button id="owner-btn">👑 사장님 로그인</button>
     <button id="hint-toggle" class="only-pc">⌨️ 조작법</button>
   </div>
 </div>
-<p id="hint" hidden><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 걷기 · 드래그로 둘러보기 · <kbd>Shift</kbd> 빨리 · <kbd>Q</kbd><kbd>E</kbd> 회전 · <kbd>V</kbd> 시점 · 의자 클릭 앉기</p>
+<p id="hint" hidden><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 걷기 · 드래그로 둘러보기 · <kbd>Shift</kbd> 빨리 · <kbd>Q</kbd><kbd>E</kbd> 회전 · 의자 클릭 앉기</p>
 <div id="joy" aria-label="걷기 조이스틱"><div id="knob"></div></div>
 <div id="bubbles"></div>
 <div id="dock"><div id="chat"></div><button id="nav-fold" aria-label="메뉴 접기">▾ 접기</button></div>
 <div id="topbar">
-  <span id="coin-pill" title="수잇해피 코인 (게임 참가비·보상)">🪙 <b>3,000</b></span>
+  <span id="coin-pill" title="수잇해피 코인 (게임 참가비·보상)">🪙 <b>5,000</b></span>
   <button id="sound-toggle" title="소리 (배경음악·효과음)"><span class="ico" aria-hidden="true">🎵</span><span class="lbl">소리 켬</span></button>
   <button id="view-toggle" title="시점 바꾸기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">1인칭</span></button>
   <button id="quality-toggle" title="화질"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg><span class="lbl">고화질</span></button>
